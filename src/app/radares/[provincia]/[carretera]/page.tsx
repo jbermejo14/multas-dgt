@@ -12,6 +12,7 @@ import { roadRadarsSeoDescription, roadRadarsSeoTitle } from "@/lib/seoTitles";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DgtRadarsMap } from "@/components/DgtRadarsMap";
+import { NetworkLinks, provinceNetworkKey } from "@/components/NetworkLinks";
 import { Navigation, ChevronRight, Gauge, ArrowLeft } from "lucide-react";
 
 interface PageProps {
@@ -170,6 +171,8 @@ export default async function RadaresCarreteraPage({ params }: PageProps) {
           <span>Abrir calculadora</span>
         </Link>
       </div>
+
+      <NetworkLinks pageKey={provinceNetworkKey(province.slug)} />
 
       <AdSlot />
     </main>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getAllProvinces } from '@/lib/radarsData';
 import { SITE_NAME } from '@/lib/site';
 import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
+import { NetworkFooterLinks } from '@/components/NetworkLinks';
 
 const FREQUENT_INFRACTIONS = [
   { label: 'Usar el móvil al volante', slug: 'utilizar-movil-conduciendo-mano' },
@@ -67,6 +68,7 @@ export function Footer({ mostrarConsentimiento = false }: FooterProps) {
             </a>
           ))}
         </div>
+        <NetworkFooterLinks />
       </div>
     </footer>
   );

@@ -12,6 +12,7 @@ import { provinceRadarsSeoDescription } from "@/lib/seoTitles";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DgtRadarsMap } from "@/components/DgtRadarsMap";
+import { NetworkLinks, provinceNetworkKey } from "@/components/NetworkLinks";
 import { MapPin, ChevronRight } from "lucide-react";
 
 interface PageProps {
@@ -164,6 +165,8 @@ export default async function RadaresProvinciaPage({ params }: PageProps) {
           ))}
         </div>
       </section>
+
+      <NetworkLinks pageKey={provinceNetworkKey(province.slug)} />
 
       <AdSlot />
 

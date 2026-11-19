@@ -196,3 +196,12 @@ Pruebas: `test/ad-slot.test.tsx`.
 - Las infracciones usan un nombre corto de búsqueda (`src/data/infractionShortNames.ts`, por slug; obligatorio para cada infracción nueva).
 - Meta descripciones de 120 a 160 caracteres.
 - Prueba: `test/seo-lengths.test.mjs` recorre todas las infracciones y todas las carreteras reales.
+
+## Red de enlaces entre secciones (2026-11-19)
+
+Implementa la sección 10 de `../ododex-sitio/ARCHITECTURE.md`.
+
+- `src/lib/network.ts` lee en compilación el JSON de la variable `ODODEX_RED_ENLACES` (con caché por fichero). Sin variable o sin fichero devuelve `null` y no pinta nada; JSON inválido o `version !== 1` lanza un Error en español. API: `getNetworkLinks(clave)` (clave = ruta desde la raíz del dominio sin barra final) y `getNetworkSections(rutaPropia)`.
+- `src/components/NetworkLinks.tsx`: `NetworkLinks` (« En Ododex también », `<a href>` tal cual, sin `next/link` ni `assetPath`) y `NetworkFooterLinks` (« Otras webs de Ododex », en `Footer`, sin la sección propia).
+- Se pinta en `/radares/[provincia]` y en `/radares/[provincia]/[carretera]` (con los enlaces de su provincia): clave `/es/multas/radares/{provincia}`.
+- Pruebas: `test/network.test.tsx` (JSON temporal).
