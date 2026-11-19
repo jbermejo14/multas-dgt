@@ -69,10 +69,10 @@ describe("SEO Técnico y Configuración Canónica", () => {
     assert.ok(urls.every((url) => !/\/(aviso-legal|privacidad|cookies)$/.test(url)), "El sitemap no debe contener páginas legales");
   });
 
-  test("Los títulos de multas empiezan por 'Multa por ' seguido de minúscula", async () => {
+  test("Los títulos de multas empiezan por 'Multa por ' seguido de minúscula o siglas", async () => {
     for (const infraction of INFRACTIONS_DATA) {
       const metadata = await generateInfractionMetadata({ params: Promise.resolve({ slug: infraction.slug }) });
-      assert.match(metadata.title, /^Multa por [a-záéíóúñ]/, `Título inválido: ${metadata.title}`);
+      assert.match(metadata.title, /^Multa por ([a-záéíóúñ]|[A-Z]{2,})/, `Título inválido: ${metadata.title}`);
       assert.ok(metadata.title.includes(`${infraction.importe} €`), `Falta el importe: ${metadata.title}`);
     }
   });

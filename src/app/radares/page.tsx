@@ -7,9 +7,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Navigation, ChevronRight, Info } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Radares DGT en España por Provincias y Carreteras",
+  title: "Radares DGT en España: mapa por provincias y carreteras",
   description:
-    "Consulta la ubicación de los 737 radares fijos y de tramo de la DGT en España. Filtrados por provincia, carretera y punto kilométrico con coordenadas del Punto de Acceso Nacional de la DGT.",
+    "Ubicación de los 737 radares fijos y de tramo de la DGT en España, por provincia, carretera y punto kilométrico, con datos del Punto de Acceso Nacional.",
   alternates: {
     canonical: absoluteUrl("/radares"),
   },

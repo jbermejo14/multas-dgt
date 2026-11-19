@@ -8,6 +8,7 @@ import {
   getRoadsByProvince,
 } from "@/lib/radarsData";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { provinceRadarsSeoDescription } from "@/lib/seoTitles";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DgtRadarsMap } from "@/components/DgtRadarsMap";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = absoluteUrl(`/radares/${province.slug}`);
   return {
     title: `Radares DGT en ${province.name}: Ubicación, Carreteras y PK`,
-    description: `Consulta la ubicación de los ${province.totalRadars} radares fijos y de tramo de la DGT en la provincia de ${province.name}. Puntos kilométricos y vías.`,
+    description: provinceRadarsSeoDescription(province.name, province.totalRadars),
     alternates: {
       canonical: canonicalUrl,
     },

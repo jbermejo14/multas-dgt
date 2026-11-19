@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     absolute: "Calculadora de multas de tráfico, puntos y radares DGT | Ododex",
   },
   description:
-    "Calculadora de multas de tráfico por exceso de velocidad con regla del 3-5% (Orden ICT/155/2020), baremo de pérdida de puntos de la Ley de Seguridad Vial y mapa de radares.",
+    "Calcula tu multa por exceso de velocidad con la regla del 3-5% (Orden ICT/155/2020), los puntos que pierdes según la Ley de Seguridad Vial y el mapa de radares.",
   alternates: {
     canonical: absoluteUrl("/"),
   },

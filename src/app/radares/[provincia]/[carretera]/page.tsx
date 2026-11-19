@@ -8,6 +8,7 @@ import {
   getProvinceBySlug,
 } from "@/lib/radarsData";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { roadRadarsSeoDescription, roadRadarsSeoTitle } from "@/lib/seoTitles";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DgtRadarsMap } from "@/components/DgtRadarsMap";
@@ -46,14 +47,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = absoluteUrl(`/radares/${provSlug}/${roadSlug}`);
+  const seoTitle = roadRadarsSeoTitle(info.roadName, info.provinceName);
   return {
-    title: `Radares DGT en ${info.roadName} (${info.provinceName}): Puntos Kilométricos y Ubicación`,
-    description: `Consulta la ubicación de los ${info.totalRadars} radares fijos y de tramo en la ${info.roadName} en ${info.provinceName}. Sentido, PK y coordenadas DGT.`,
+    title: seoTitle,
+    description: roadRadarsSeoDescription(info.roadName, info.provinceName, info.totalRadars),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `Radares DGT en ${info.roadName} (${info.provinceName}) | ${SITE_NAME}`,
+      title: `${seoTitle} | ${SITE_NAME}`,
       description: `Ubicación de cinemómetros en ${info.roadName} (${info.provinceName}).`,
       url: canonicalUrl,
     },

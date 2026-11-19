@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INFRACTIONS_DATA } from "@/data/infractions";
-import type { InfractionData } from "@/types";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { infractionSeoDescription, infractionSeoTitle } from "@/lib/seoTitles";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { infractionSeverityTagClass } from "@/components/InfractionsDirectorySeverity";
@@ -20,16 +20,6 @@ import {
   ExternalLink,
   ShieldCheck,
 } from "lucide-react";
-
-/** Título de la ficha: "Multa por <título en minúscula inicial>: <importe> € y <puntos> puntos". La marca la añade la plantilla del layout. */
-function infractionSeoTitle(infraction: InfractionData): string {
-  const lowerCaseTitle = infraction.titulo.charAt(0).toLowerCase() + infraction.titulo.slice(1);
-  const consequence =
-    infraction.puntos > 0
-      ? `${infraction.importe} € y ${infraction.puntos} ${infraction.puntos === 1 ? "punto" : "puntos"}`
-      : `${infraction.importe} €, sin pérdida de puntos`;
-  return `Multa por ${lowerCaseTitle}: ${consequence}`;
-}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -54,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonicalUrl = absoluteUrl(`/multas/${infraction.slug}`);
   const title = infractionSeoTitle(infraction);
-  const description = `Importe legal de ${infraction.importe}€ (${infraction.prontoPago}€ con 50% de pronto pago), detracción de ${infraction.puntos} puntos, plazos de alegaciones y normativa ${infraction.articulo}.`;
+  const description = infractionSeoDescription(infraction);
 
   return {
     title,

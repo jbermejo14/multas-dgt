@@ -188,3 +188,11 @@ Bloques manuales de AdSense (especificación común: sección 8 de `ododex-sitio
 | `/radares/radar/[id]` | 1) tras el mapa; 2) tras el bloque de límites, antes del pie |
 
 Pruebas: `test/ad-slot.test.tsx`.
+
+## Regla de títulos y descripciones SEO
+
+- Título completo (con " | Ododex") <= 65 caracteres, objetivo <= 60; palabra clave al principio y la cifra clave si cabe. El H1 no cambia.
+- Los títulos se construyen con funciones puras en `src/lib/seoTitles.ts` (`infractionSeoTitle`, `roadRadarsSeoTitle`); si el candidato completo no cabe, se usa uno más corto en vez de truncar.
+- Las infracciones usan un nombre corto de búsqueda (`src/data/infractionShortNames.ts`, por slug; obligatorio para cada infracción nueva).
+- Meta descripciones de 120 a 160 caracteres.
+- Prueba: `test/seo-lengths.test.mjs` recorre todas las infracciones y todas las carreteras reales.
