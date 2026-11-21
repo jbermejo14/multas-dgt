@@ -106,3 +106,15 @@ export function getRoadInfo(provinceSlug: string, roadSlug: string) {
     totalRadars: matches.length,
   };
 }
+
+/** Formatea el título SEO de una carretera asegurando que con "| Ododex" nunca supere 65 caracteres. */
+export function formatRoadTitle(roadName: string, provinceName: string): string {
+  const full = `Radares DGT en ${roadName} (${provinceName}): PK y tramos`;
+  if (full.length + 10 <= 65) return full;
+  const mid = `Radares en ${roadName} (${provinceName}): PK y tramos`;
+  if (mid.length + 10 <= 65) return mid;
+  const short = `Radares ${roadName} (${provinceName}): PK y tramos`;
+  if (short.length + 10 <= 65) return short;
+  return `Radares DGT en ${roadName} (${provinceName})`;
+}
+

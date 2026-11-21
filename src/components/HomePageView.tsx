@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { AdSlot } from "@/components/AdSlot";
 import { SpeedCalculator } from "@/components/SpeedCalculator";
 import { InfractionsDirectory } from "@/components/InfractionsDirectory";
@@ -16,8 +16,20 @@ const HERO_FEATURES = [
   "Detección Delito Penal (Art. 379 CP)",
 ];
 
+const VALID_LIMITS: number[] = [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120];
+
 export function HomePageView() {
   const [calculatorLimit, setCalculatorLimit] = useState<RoadSpeedLimit>(120);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const l = parseInt(params.get("limite") || "", 10);
+      if (VALID_LIMITS.includes(l)) {
+        setCalculatorLimit(l as RoadSpeedLimit);
+      }
+    }
+  }, []);
 
   const handleSelectRadarLimit = (limit: RoadSpeedLimit) => {
     setCalculatorLimit(limit);

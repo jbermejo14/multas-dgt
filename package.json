@@ -8,7 +8,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test \"test/**/*.test.mjs\" \"test/**/*.test.ts\" \"test/**/*.test.tsx\""
+    "test": "node --import tsx --test test/*.test.mjs test/*.test.ts test/*.test.tsx"
   },
   "dependencies": {
     "@types/leaflet": "^1.9.22",
