@@ -106,3 +106,4 @@ export function getRoadInfo(provinceSlug: string, roadSlug: string) {
     totalRadars: matches.length,
   };
 }
+

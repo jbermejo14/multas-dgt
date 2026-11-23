@@ -56,4 +56,27 @@ describe("Títulos: el nombre del sitio aparece una sola vez", () => {
       /absolute:\s*"Calculadora de multas de tráfico, puntos y radares DGT \| Ododex"/
     );
   });
+
+  test("Ningún título de carretera supera los 65 caracteres con el sufijo | Ododex", async () => {
+    const { getAllRadars, getRoadInfo } = await import("@/lib/radarsData");
+    const { roadRadarsSeoTitle } = await import("@/lib/seoTitles");
+    const all = getAllRadars();
+    const combinations = new Map();
+    for (const r of all) {
+      const key = `${r.provinciaSlug}___${r.carreteraSlug}`;
+      if (!combinations.has(key)) {
+        combinations.set(key, { prov: r.provinciaSlug, road: r.carreteraSlug });
+      }
+    }
+    for (const { prov, road } of combinations.values()) {
+      const info = getRoadInfo(prov, road);
+      const title = roadRadarsSeoTitle(info.roadName, info.provinceName);
+      const fullTitle = `${title} | ${BRAND}`;
+      assert.ok(
+        fullTitle.length <= 65,
+        `Título supera 65 caracteres (${fullTitle.length}): "${fullTitle}"`
+      );
+    }
+  });
 });
+
