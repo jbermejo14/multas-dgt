@@ -7,7 +7,7 @@ import {
   getRadarsByProvince,
   getRoadsByProvince,
 } from "@/lib/radarsData";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/site";
 import { provinceRadarsSeoDescription } from "@/lib/seoTitles";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `Radares DGT en ${province.name} | ${SITE_NAME}`,
       description: `Ubicación de cinemómetros en ${province.name} en ${province.roadsCount} carreteras.`,
       url: canonicalUrl,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

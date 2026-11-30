@@ -7,7 +7,7 @@ import {
   getRoadInfo,
   getProvinceBySlug,
 } from "@/lib/radarsData";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/site";
 import { roadRadarsSeoDescription, roadRadarsSeoTitle } from "@/lib/seoTitles";
 import { RoadSpeedLimit, SPEED_FINE_TABLE } from "@/lib/speedFine";
 import { AdSlot } from "@/components/AdSlot";
@@ -60,6 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${seoTitle} | ${SITE_NAME}`,
       description: `Ubicación de cinemómetros en ${info.roadName} (${info.provinceName}) y baremo de sanciones.`,
       url: canonicalUrl,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

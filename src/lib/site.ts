@@ -25,6 +25,17 @@ export function absoluteUrl(path: string): string {
   return `${getSiteUrl()}${BASE_PATH}${siteRoutePart(path)}`;
 }
 
+/**
+ * Imagen Open Graph de la sección (1200 × 630). Next sustituye el `openGraph` del layout
+ * por el de cada página, así que toda página que declare `openGraph` debe incluirla.
+ */
+export const DEFAULT_OG_IMAGE = {
+  url: `${BASE_PATH}/brand/ododex-og.png`,
+  width: 1200,
+  height: 630,
+  alt: `${SITE_NAME} · Multas y radares DGT`,
+};
+
 /** Ruta de un fichero de public/ con la ruta base, para <img>, <a> sin next/link y scripts: assetPath('/brand/x.svg') → '/es/multas/brand/x.svg'. */
 export function assetPath(path: string): string {
   return `${BASE_PATH}${siteRoutePart(path)}`;

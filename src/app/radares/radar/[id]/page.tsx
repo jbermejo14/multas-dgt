@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllRadars, getRadarById } from "@/lib/radarsData";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/site";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DgtRadarsMap } from "@/components/DgtRadarsMap";
@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `Radar DGT en ${radar.carretera} PK ${radar.pk} | ${SITE_NAME}`,
       description: `Ubicación del cinemómetro DGT en ${radar.carretera} PK ${radar.pk} (${radar.provincia}).`,
       url: canonicalUrl,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

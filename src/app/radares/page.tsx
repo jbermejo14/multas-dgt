@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { getAllProvinces, getAllRadars } from "@/lib/radarsData";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/site";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Navigation, ChevronRight, Info } from "lucide-react";
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     description:
       "Ubicación de cinemómetros fijos y de tramo de la Dirección General de Tráfico (DGT). Datos procedentes del Punto de Acceso Nacional (NAP).",
     url: absoluteUrl("/radares"),
+    images: [DEFAULT_OG_IMAGE],
     type: "website",
   },
 };

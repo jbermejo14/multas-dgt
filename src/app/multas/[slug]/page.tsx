@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { INFRACTIONS_DATA } from "@/data/infractions";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/site";
 import { infractionSeoDescription, infractionSeoTitle } from "@/lib/seoTitles";
 import { AdSlot } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -66,12 +66,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       locale: "es_ES",
       url: canonicalUrl,
+      images: [DEFAULT_OG_IMAGE],
       siteName: SITE_NAME,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
