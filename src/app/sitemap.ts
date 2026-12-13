@@ -15,8 +15,10 @@ const STATIC_PAGES: ReadonlyArray<{ path: string; priority: number }> = [
  * Páginas indexables. Las fichas individuales de radar (/radares/radar/[id]) llevan
  * noindex y por eso no aparecen aquí; tampoco las páginas legales.
  */
+const SITEMAP_LAST_MODIFIED = '2026-12-13T00:00:00.000Z';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date().toISOString();
+  const currentDate = SITEMAP_LAST_MODIFIED;
 
   const staticPages: MetadataRoute.Sitemap = STATIC_PAGES.map(({ path, priority }) => ({
     url: absoluteUrl(path),

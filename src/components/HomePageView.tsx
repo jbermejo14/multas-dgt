@@ -57,6 +57,10 @@ export function HomePageView() {
           Aplica automáticamente la regla legal del margen de error del radar (3-5% según Orden ICT/155/2020), calcula el pronto pago con 50% de descuento y consulta cómo recurrir sanciones de tráfico.
         </p>
 
+        <p className="text-xs text-muted">
+          Última revisión normativa: diciembre de 2026 (Ley sobre Tráfico y Orden ICT/155/2020).
+        </p>
+
         <ul className="flex flex-wrap gap-2 text-xs font-semibold text-muted">
           {HERO_FEATURES.map((feature) => (
             <li key={feature} className="tag flex items-center gap-1.5 whitespace-normal">

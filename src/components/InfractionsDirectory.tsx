@@ -4,7 +4,6 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { INFRACTIONS_DATA } from "@/data/infractions";
 import { InfractionData, InfractionCategory } from "@/types";
-import { InfractionsDirectoryModal } from "@/components/InfractionsDirectoryModal";
 import { infractionSeverityTagClass } from "@/components/InfractionsDirectorySeverity";
 import { Search, Filter, X, ChevronRight, FileText } from "lucide-react";
 
@@ -20,7 +19,7 @@ const CATEGORIES: ("Todas" | InfractionCategory)[] = [
   "Dispositivos no autorizados",
 ];
 
-function InfractionsDirectoryCard({ infraction, onOpenDetails }: { infraction: InfractionData; onOpenDetails: () => void }) {
+function InfractionsDirectoryCard({ infraction }: { infraction: InfractionData }) {
   return (
     <div className="card card-compact flex flex-col justify-between">
       <div>
@@ -62,15 +61,15 @@ function InfractionsDirectoryCard({ infraction, onOpenDetails }: { infraction: I
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={onOpenDetails} className="btn btn-secondary">
-            Ver detalles
-          </button>
-          <Link href={`/multas/${infraction.slug}`} className="btn btn-primary">
-            <span>Ficha SEO</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+        <Link
+          href={`/multas/${infraction.slug}`}
+          className="btn btn-primary w-full"
+          title={`Ver detalles: ${infraction.titulo}`}
+        >
+          <span>Ver detalles</span>
+          <span className="sr-only"> sobre {infraction.titulo}</span>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );
@@ -79,7 +78,6 @@ function InfractionsDirectoryCard({ infraction, onOpenDetails }: { infraction: I
 export function InfractionsDirectory() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("Todas");
-  const [activeModalInfraction, setActiveModalInfraction] = useState<InfractionData | null>(null);
 
   const filteredInfractions = useMemo(() => {
     return INFRACTIONS_DATA.filter((item) => {
@@ -168,13 +166,9 @@ export function InfractionsDirectory() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {filteredInfractions.map((inf) => (
-          <InfractionsDirectoryCard key={inf.id} infraction={inf} onOpenDetails={() => setActiveModalInfraction(inf)} />
+          <InfractionsDirectoryCard key={inf.id} infraction={inf} />
         ))}
       </div>
-
-      {activeModalInfraction && (
-        <InfractionsDirectoryModal infraction={activeModalInfraction} onClose={() => setActiveModalInfraction(null)} />
-      )}
     </div>
   );
 }
