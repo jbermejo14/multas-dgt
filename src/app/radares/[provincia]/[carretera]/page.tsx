@@ -81,6 +81,16 @@ export default async function RadaresCarreteraPage({ params }: PageProps) {
   const speeds = radars
     .map((r) => r.velocidadEstimada)
     .filter((s): s is number => typeof s === "number" && s > 0);
+  const uniqueSpeeds = Array.from(new Set(speeds)).sort((a, b) => a - b);
+  const uniqueDirections = Array.from(new Set(radars.map((r) => r.sentido).filter(Boolean)));
+  const numericPks = radars
+    .map((r) => Number.parseFloat(String(r.pk).replace(",", ".")))
+    .filter((n) => Number.isFinite(n));
+  const pkRange =
+    numericPks.length >= 2
+      ? { min: Math.min(...numericPks), max: Math.max(...numericPks) }
+      : null;
+  const provinceSharePct = Math.round((radars.length / province.totalRadars) * 100);
 
   let primaryLimit: RoadSpeedLimit = 90;
   if (speeds.length > 0) {
@@ -131,8 +141,15 @@ export default async function RadaresCarreteraPage({ params }: PageProps) {
           Radares DGT en {roadName} ({province.name})
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-          Ubicación de los cinemómetros situados a lo largo de la {roadName} a su paso por
-          la provincia de {province.name}. Puntos kilométricos, sentido de la marcha y coordenadas geográficas.
+          Ubicación de los {radars.length} cinemómetros situados a lo largo de la {roadName} a su paso por{" "}
+          {province.name} ({provinceSharePct}% de los {province.totalRadars} radares de la provincia).
+          {pkRange !== null && pkRange.max > pkRange.min
+            ? ` El tramo vigilado abarca desde el PK ${pkRange.min.toFixed(1).replace(".", ",")} hasta el PK ${pkRange.max.toFixed(1).replace(".", ",")}.`
+            : ""}
+          {uniqueSpeeds.length > 0
+            ? ` Límites registrados en estos puntos: ${uniqueSpeeds.map((s) => `${s} km/h`).join(", ")}.`
+            : ""}
+          {uniqueDirections.length > 0 ? ` Sentidos: ${uniqueDirections.join(" · ")}.` : ""}
         </p>
 
         <div className="grid grid-cols-2 gap-3 border-t border-line pt-4 sm:grid-cols-3">
